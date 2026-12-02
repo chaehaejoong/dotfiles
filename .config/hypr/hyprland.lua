@@ -33,8 +33,10 @@ end)
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
 -------------------------------
-hl.env("XCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("XCURSOR_THEME", "TuxCursor")
+hl.env("XCURSOR_SIZE", "32")
+hl.env("HYPRCURSOR_THEME", "TuxCursor")
+hl.env("HYPRCURSOR_SIZE", "32")
 
 hl.env("GTK_IM_MODULE", "fcitx")
 hl.env("QT_IM_MODULE", "fcitx")
