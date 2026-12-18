@@ -38,12 +38,6 @@ hl.env("XCURSOR_SIZE", "32")
 hl.env("HYPRCURSOR_THEME", "TuxCursor")
 hl.env("HYPRCURSOR_SIZE", "32")
 
-hl.env("GTK_IM_MODULE", "fcitx")
-hl.env("QT_IM_MODULE", "fcitx")
-hl.env("XMODIFIERS", "@im=fcitx")
-hl.env("SDL_IM_MODULE", "fcitx")
-hl.env("INPUT_METHOD", "fcitx")
-
 -----------------------
 ---- LOOK AND FEEL ----
 -----------------------
@@ -248,17 +242,19 @@ end
 -- Example special workspace (scratchpad)
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("Shell"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:Shell" }))
-hl.workspace_rule({
-    workspace = "special:Shell",
-    on_created_empty = "kitty",
-})
+hl.on("workspace.created", function(ws)
+    if ws.addressable_name == "special:Shell" and ws.is_empty then
+        hl.exec_cmd("kitty", { workspace = "special:Shell silent" })
+    end
+end)
 
 hl.bind(mainMod .. " + M", hl.dsp.workspace.toggle_special("Music"))
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.window.move({ workspace = "special:Music" }))
-hl.workspace_rule({
-    workspace = "special:Music",
-    on_created_empty = "sh -c 'kitty bluetoothctl & " .. music .. " &'",
-})
+hl.on("workspace.created", function(ws)
+    if ws.addressable_name == "special:Music" and ws.is_empty then
+        hl.exec_cmd("sh -c 'kitty bluetoothctl & " .. music .. " &'", { workspace = "special:Music silent" })
+    end
+end)
 
 hl.bind(mainMod .. " + A", hl.dsp.workspace.toggle_special("AI-CLI"))
 hl.bind(mainMod .. " + SHIFT + A", hl.dsp.window.move({ workspace = "special:AI-CLI" }))
@@ -266,35 +262,38 @@ hl.bind(mainMod .. " + SHIFT + A", hl.dsp.window.move({ workspace = "special:AI-
 hl.bind(mainMod .. " + D", hl.dsp.workspace.toggle_special("AI-Web"))
 hl.bind(mainMod .. " + SHIFT + D", hl.dsp.window.move({ workspace = "special:AI-Web" }))
 local chat_gpt_url = "https://chatgpt.com/"
-hl.workspace_rule({
-    workspace = "special:AI-Web",
-    on_created_empty = browser .. " " .. chat_gpt_url,
-})
+hl.on("workspace.created", function(ws)
+    if ws.addressable_name == "special:AI-Web" and ws.is_empty then
+        hl.exec_cmd(browser .. " " .. chat_gpt_url, { workspace = "special:AI-Web silent" })
+    end
+end)
 
 hl.bind(mainMod .. " + G", hl.dsp.workspace.toggle_special("Github"))
 hl.bind(mainMod .. " + SHIFT + G", hl.dsp.window.move({ workspace = "special:Github" }))
 local github_url = "http://github.com/"
-hl.workspace_rule({
-    workspace = "special:Github",
-    on_created_empty = browser .. " " .. github_url,
-})
+hl.on("workspace.created", function(ws)
+    if ws.addressable_name == "special:Github" and ws.is_empty then
+        hl.exec_cmd(browser .. " " .. github_url, { workspace = "special:Github silent" })
+    end
+end)
 
 hl.bind(mainMod .. " + F", hl.dsp.workspace.toggle_special("DMU"))
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.move({ workspace = "special:DMU" }))
 local dmu_url = "https://www.dongyang.ac.kr/"
 local dum_eclass_url = "https://eclass.dongyang.ac.kr"
-hl.workspace_rule({
-    workspace = "special:DMU",
-    on_created_empty = "sh -c 'kitty "
-        .. browser
-        .. " "
-        .. dmu_url
-        .. " & "
-        .. browser
-        .. " "
-        .. dum_eclass_url
-        .. " &'",
-})
+hl.on("workspace.created", function(ws)
+    if ws.addressable_name == "special:DMU" and ws.is_empty then
+        hl.exec_cmd("sh -c 'kitty "
+            .. browser
+            .. " "
+            .. dmu_url
+            .. " & "
+            .. browser
+            .. " "
+            .. dum_eclass_url
+            .. " &'", { workspace = "special:DMU silent" })
+    end
+end)
 
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("screenshot"))
 
